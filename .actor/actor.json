@@ -1,0 +1,15 @@
+{
+  "actorSpecification": 1,
+  "name": "mcp-webhook-endpoint-auditor",
+  "title": "Webhook Endpoint Auditor MCP",
+  "description": "SSRF-protected live probing and static auditing of webhook endpoints as a Standby MCP server. Scores TLS, HMAC signature verification, idempotency, dead-letter queueing, retry policy, timeouts, hardcoded secrets, redirects, latency, and security headers — returning structured findings with remediation guidance.",
+  "version": "0.1",
+  "buildTag": "latest",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "openapi": "./openapi.json",
+  "readme": "../README.md"
+}

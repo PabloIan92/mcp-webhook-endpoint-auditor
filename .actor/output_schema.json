@@ -1,0 +1,7 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Webhook Endpoint Auditor MCP Output",
+  "description": "This Actor operates in Standby mode as an HTTP MCP server at /mcp (or direct run mode pushing audit JSON to the default dataset) and returns structured webhook reliability findings, score (0-100), grade, and remediation JSON.",
+  "type": "object",
+  "properties": {}
+}

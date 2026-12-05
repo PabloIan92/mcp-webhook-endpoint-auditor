@@ -1,0 +1,56 @@
+{
+  "title": "Webhook Endpoint Auditor MCP — Input",
+  "description": "Standby mode serves the MCP server at /mcp. Direct (one-shot) mode runs a single audit when 'url' or 'webhookConfig' is provided and pushes the structured result to the default dataset.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "url": {
+      "title": "Webhook endpoint URL",
+      "type": "string",
+      "description": "Public http(s) webhook endpoint to probe live (SSRF-protected). Leave empty for a config-only audit.",
+      "editor": "textfield"
+    },
+    "webhookConfig": {
+      "title": "Webhook configuration (JSON)",
+      "type": "object",
+      "description": "Webhook configuration object to audit statically (url, tls, method, headers, auth, signature, retryPolicy, dlq, idempotency, timeoutMs, rateLimit, alerting).",
+      "editor": "json",
+      "prefill": {
+        "url": "https://hooks.example.com/webhook",
+        "signature": {
+          "enabled": true,
+          "algo": "sha256",
+          "header": "x-webhook-signature",
+          "secret": "${WEBHOOK_SIGNING_SECRET}"
+        },
+        "idempotency": { "enabled": true, "header": "idempotency-key" },
+        "dlq": { "enabled": true, "queue": "webhook-dead-letter" },
+        "retryPolicy": { "type": "exponential", "maxAttempts": 5 },
+        "timeoutMs": 8000
+      }
+    },
+    "probeMethod": {
+      "title": "Probe method",
+      "type": "string",
+      "enum": ["HEAD", "OPTIONS", "POST"],
+      "default": "HEAD",
+      "description": "HTTP method for the live probe. POST sends a signed-off dry-run payload to test signature enforcement.",
+      "editor": "select"
+    },
+    "dryRunPost": {
+      "title": "Dry-run POST probe",
+      "type": "boolean",
+      "default": false,
+      "description": "Send a harmless unsigned JSON dry-run POST instead of HEAD to check whether the endpoint accepts unsigned deliveries (critical finding on 2xx)."
+    },
+    "timeoutMs": {
+      "title": "Probe timeout (ms)",
+      "type": "integer",
+      "minimum": 1000,
+      "maximum": 10000,
+      "default": 5000,
+      "description": "Probe timeout in milliseconds (clamped to 1000-10000)."
+    }
+  },
+  "required": []
+}

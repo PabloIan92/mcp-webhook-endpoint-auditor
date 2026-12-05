@@ -1,0 +1,119 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Webhook Endpoint Auditor MCP",
+    "version": "1.0.0",
+    "description": "Apify Standby MCP Actor exposing webhook endpoint auditing over the Model Context Protocol (JSON-RPC 2.0, Streamable HTTP with JSON responses). Authentication is handled by the Apify Standby proxy (Authorization: Bearer <APIFY_API_TOKEN>)."
+  },
+  "servers": [
+    {
+      "url": "https://pabloian92--mcp-webhook-endpoint-auditor.apify.actor",
+      "description": "Apify Standby deployment"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "Actor web server is healthy",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": { "type": "string", "enum": ["ok"] }
+                  },
+                  "required": ["status"]
+                }
+              }
+            }
+          },
+          "405": { "description": "Method not allowed (use GET)" }
+        }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "summary": "MCP JSON-RPC endpoint",
+        "operationId": "postMcp",
+        "description": "Accepts Model Context Protocol requests (initialize, tools/list, tools/call) as single JSON-RPC 2.0 messages. Request body is capped at 128 KB. Supported tools: audit_webhook_config (static config audit) and audit_webhook_endpoint (SSRF-safe live probe, optional merged config audit).",
+        "security": [{ "BearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/JsonRpcRequest" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "JSON-RPC 2.0 response (successful result or tool error)",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/JsonRpcResponse" }
+              }
+            }
+          },
+          "400": { "description": "Invalid JSON body" },
+          "404": { "description": "Unknown path (only /health and /mcp are served)" },
+          "405": { "description": "Method not allowed (use POST)" },
+          "413": { "description": "Request body exceeds the 128 KB cap" },
+          "415": { "description": "Unsupported media type (use application/json)" },
+          "500": { "description": "Internal server error" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "Apify API Token"
+      }
+    },
+    "schemas": {
+      "JsonRpcRequest": {
+        "type": "object",
+        "required": ["jsonrpc", "method"],
+        "properties": {
+          "jsonrpc": { "type": "string", "enum": ["2.0"] },
+          "id": {
+            "oneOf": [{ "type": "string" }, { "type": "number" }, { "type": "null" }]
+          },
+          "method": {
+            "type": "string",
+            "enum": ["initialize", "tools/list", "tools/call", "ping"]
+          },
+          "params": { "type": "object" }
+        }
+      },
+      "JsonRpcResponse": {
+        "type": "object",
+        "required": ["jsonrpc"],
+        "properties": {
+          "jsonrpc": { "type": "string", "enum": ["2.0"] },
+          "id": {
+            "oneOf": [{ "type": "string" }, { "type": "number" }, { "type": "null" }]
+          },
+          "result": {
+            "type": "object",
+            "description": "For tools/call: { content: [{ type: 'text', text: '<audit JSON>' }], structuredContent, isError? }"
+          },
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": { "type": "number" },
+              "message": { "type": "string" },
+              "data": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}

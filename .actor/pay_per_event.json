@@ -1,0 +1,12 @@
+{
+  "webhook-endpoint-audit": {
+    "eventTitle": "Webhook endpoint audit",
+    "eventDescription": "One successfully returned webhook endpoint/config audit (SSRF-safe live probe and/or static config audit) with findings, reliability score, grade, and remediation guidance.",
+    "eventPriceUsd": 0.05
+  },
+  "apify-actor-start": {
+    "eventTitle": "Actor start",
+    "eventDescription": "Flat fee for spinning up the Standby MCP server (one Actor start, no audit performed).",
+    "eventPriceUsd": 0.00005
+  }
+}

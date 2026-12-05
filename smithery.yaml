@@ -1,0 +1,8 @@
+# Smithery registry configuration for mcp-webhook-endpoint-auditor.
+# Hosted remotely on Apify Standby (Streamable HTTP MCP) — no local build required.
+startCommand:
+  type: http
+  configSchema:
+    type: object
+    properties: {}
+  url: https://pabloian92--mcp-webhook-endpoint-auditor.apify.actor/mcp
