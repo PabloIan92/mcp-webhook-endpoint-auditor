@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.pabloian92/mcp-webhook-endpoint-auditor",
+  "title": "Webhook Endpoint Auditor MCP",
+  "description": "SSRF-protected live probing and static reliability auditing MCP server for webhook endpoints (TLS, HMAC, idempotency, DLQ, retries, security headers).",
+  "version": "1.0.0",
+  "websiteUrl": "https://apify.com/pabloian92/mcp-webhook-endpoint-auditor",
+  "repository": {
+    "url": "https://github.com/PabloIan92/mcp-webhook-endpoint-auditor",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pabloian92--mcp-webhook-endpoint-auditor.apify.actor/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer <APIFY_API_TOKEN> for Apify Standby authentication",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
