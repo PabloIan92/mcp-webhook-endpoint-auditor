@@ -1,6 +1,6 @@
 # Webhook Endpoint Auditor MCP
 
-Catch unsigned webhooks, plain-HTTP endpoints, missing dead-letter queues, hardcoded API secrets, and slow 5xx handlers before they silently drop production events. This **Apify Standby MCP Actor** lets **backend engineers, DevOps teams, and AI agents** run **17 deterministic reliability and security checks** (SSRF-safe live probe + static config audit) in under 60 seconds and get a 0-100 grade with remediation steps.
+**Webhook Endpoint Auditor MCP** is an Apify Standby MCP Actor that audits webhook endpoints for unsigned payloads, plain-HTTP transport, missing dead-letter queues, hardcoded API secrets, and slow 5xx handlers before they silently drop production events. It lets **backend engineers, DevOps teams, and AI agents** run **17 deterministic reliability and security checks** (SSRF-safe live probe + static config audit) in under 60 seconds and get a 0-100 grade with remediation steps.
 
 [Run on Apify Store](https://apify.com/pabloian92/mcp-webhook-endpoint-auditor) | [GitHub Source](https://github.com/PabloIan92/mcp-webhook-endpoint-auditor) | [Glama MCP Listing](https://glama.ai/mcp/servers/PabloIan92/mcp-webhook-endpoint-auditor)
 
