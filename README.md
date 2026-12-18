@@ -7,6 +7,8 @@
 [![Apify Actor](https://img.shields.io/badge/Apify-Standby%20MCP%20Actor-08AEE9?logo=apify)](https://apify.com/pabloian92/mcp-webhook-endpoint-auditor)
 [![Glama MCP Server Listing](https://glama.ai/mcp/servers/PabloIan92/mcp-webhook-endpoint-auditor/badge)](https://glama.ai/mcp/servers/PabloIan92/mcp-webhook-endpoint-auditor)
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-pabloian92-mcp-webhook-endpoint-auditor-457dc753/badge.svg)](https://www.tensorblock.co/mcp/servers/github-pabloian92-mcp-webhook-endpoint-auditor-457dc753)
+
 ## Quickstart (Connect or Probe in Under 60 Seconds)
 
 Add this Standby MCP server to Claude Desktop, Cursor, Windsurf, or any Streamable HTTP MCP client:
